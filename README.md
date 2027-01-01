@@ -245,7 +245,7 @@ Token 权限范围与监控范围是两件事：Token 可以访问账户下所�
 
 ## CI/CD
 
-推送到 `main`、创建 Pull Request 或手动触发时，GitHub Actions 自动构建并推送镜像到 GitHub Container Registry 与 Docker Hub。
+推送到 `main`、创建 Pull Request、手动触发，或发布 GitHub Release（`published`）时，GitHub Actions 自动构建并推送镜像到 GitHub Container Registry 与 Docker Hub。tag 构建会推送 `vX.Y.Z` 与 `latest` 标签并创建/更新对应 Release；在网页上把 draft Release 点 Publish 后即会自动构建 `v2.0.0` 与 `latest` 镜像。
 
 Fork 后若要推送到自己的 Docker 仓库，在 GitHub Secrets 中添加：
 

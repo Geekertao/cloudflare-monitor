@@ -234,7 +234,7 @@ Requires `version=new`:
 
 ## CI/CD
 
-Pushing to `main`, opening a Pull Request or manual dispatch triggers GitHub Actions to build and push the image to GitHub Container Registry and Docker Hub.
+Pushing to `main`, opening a Pull Request, manual dispatch, or publishing a GitHub Release (`published`) triggers GitHub Actions to build and push the image to GitHub Container Registry and Docker Hub. A tag build pushes the `vX.Y.Z` and `latest` image tags and creates/updates the matching Release, so clicking Publish on the draft release builds the `v2.0.0` and `latest` images automatically.
 
 To push to your own Docker repository after forking, add these GitHub Secrets:
 
