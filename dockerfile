@@ -1,5 +1,5 @@
 # ---------- 阶段 1：v1 前端（React） ----------
-FROM node:20-alpine AS web-build
+FROM --platform=$BUILDPLATFORM node:20-alpine AS web-build
 WORKDIR /web
 COPY web/package*.json ./
 # 安装所有依赖（包括devDependencies）以支持构建
@@ -11,7 +11,7 @@ ENV REACT_APP_VERSION=$REACT_APP_VERSION
 RUN npm run build
 
 # ---------- 阶段 2：v1 后端（Express） ----------
-FROM node:20-alpine AS api-build
+FROM --platform=$BUILDPLATFORM node:20-alpine AS api-build
 WORKDIR /api
 COPY server/package*.json ./
 # 确保lock文件与package.json同步，使用npm ci进行干净安装
@@ -19,7 +19,7 @@ RUN npm ci --only=production
 COPY server/ ./
 
 # ---------- 阶段 3：v2 前端 + 后端（Vue 3 + Hono，实时查询 Cloudflare） ----------
-FROM node:22-alpine AS v2-build
+FROM --platform=$BUILDPLATFORM node:22-alpine AS v2-build
 WORKDIR /v2
 COPY v2/package*.json ./
 RUN npm ci
