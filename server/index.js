@@ -5,7 +5,9 @@ import fs from 'fs';
 import yaml from 'js-yaml';
 import path from 'path';
 
-const OUT = './data/analytics.json';
+// 数据持久化：数据目录可用 CF_DATA_DIR 指定（容器内默认 ./data 即 /api/data，可挂载到宿主机）
+const DATA_DIR = process.env.CF_DATA_DIR || './data';
+const OUT = path.join(DATA_DIR, 'analytics.json');
 const PORT = process.env.PORT || 4000;
 
 // i18n helper
@@ -507,8 +509,11 @@ async function updateData() {
       payload.accounts.push(accData);
     }
 
-    await fs.promises.mkdir('./data', { recursive: true });
-    await fs.promises.writeFile(OUT, JSON.stringify(payload, null, 2));
+    await fs.promises.mkdir(DATA_DIR, { recursive: true });
+    // 原子写：先写临时文件再重命名，避免写入中断损坏已有数据
+    const tmp = `${OUT}.tmp`;
+    await fs.promises.writeFile(tmp, JSON.stringify(payload, null, 2));
+    await fs.promises.rename(tmp, OUT);
     console.log(_(`[数据更新] 数据更新完成: ${payload.accounts.length} 个账户`, `[Data Update] Data update completed: ${payload.accounts.length} accounts`));
   } catch (error) {
     console.error(_('[数据更新] 全局错误:', '[Data Update] Global Error:'), error.message);
@@ -532,7 +537,7 @@ app.use((req, res, next) => {
 });
 
 // 静态文件服务
-app.use('/data', express.static('./data', {
+app.use('/data', express.static(DATA_DIR, {
   setHeaders: (res, path) => {
     res.set('Cache-Control', 'no-cache, no-store, must-revalidate');
     res.set('Pragma', 'no-cache');
@@ -547,10 +552,11 @@ app.get('/health', (req, res) => {
 
 // API状态接口
 app.get('/api/status', (req, res) => {
-  const dataExists = fs.existsSync('./data/analytics.json');
+  const dataExists = fs.existsSync(OUT);
   res.json({
     status: 'running',
     dataExists,
+    dataFile: path.resolve(OUT),
     accounts: CFG.accounts.length,
     timestamp: new Date().toISOString()
   });

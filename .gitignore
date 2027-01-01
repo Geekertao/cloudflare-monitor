@@ -100,9 +100,21 @@ Thumbs.db
 build/
 dist/
 
-# Docker
-.dockerignore
-
 # Exclude root public directory only
 /public
 !web/public/
+!v2/public/
+
+# v2 npm cache
+.npm-cache/
+.upstream-tmp/
+
+# v2 local persistence data
+v2/data/
+v2/_real_test_data/
+
+# v2 multi-account real test data
+v2/_real_test_data_multi/
+
+# v2 all-account real test data
+v2/_real_test_data_all/

@@ -1,0 +1,9 @@
+.git
+.github
+.upstream-tmp
+**/node_modules
+**/dist
+**/build
+**/.npm-cache
+**/.env
+**/.env.*

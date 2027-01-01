@@ -3,32 +3,34 @@ http {
   # 设置MIME类型
   include       /etc/nginx/mime.types;
   default_type  application/octet-stream;
-  
+
   # 日志格式
   log_format main '$remote_addr - $remote_user [$time_local] "$request" '
                   '$status $body_bytes_sent "$http_referer" '
                   '"$http_user_agent" "$http_x_forwarded_for"';
-  
+
   server {
     listen ${NGINX_PORT};
-    
-    # 前端静态文件
+
+    # 前端静态文件：v1 为 /usr/share/nginx/html，v2 为 /usr/share/nginx/html/v2（start.sh 注入）
     location / {
-      root /usr/share/nginx/html;
+      root ${WEB_ROOT};
       index index.html;
       try_files $uri $uri/ /index.html;
     }
-    
-    # API反向代理
+
+    # API反向代理：v1 为 Express（:PORT），v2 为 Hono（:V2_PORT 或 4001）
+    # 不带 URI 的 proxy_pass 会保留原始 /api/... 路径：
+    # v1 的 /api/status、v2 的 /api/cloudflare/*（Hono basePath=/api）都按原路径命中。
     location /api/ {
-      proxy_pass http://127.0.0.1:${PORT}/;
+      proxy_pass http://127.0.0.1:${API_PORT};
       proxy_set_header Host $host;
       proxy_set_header X-Real-IP $remote_addr;
       proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
       proxy_set_header X-Forwarded-Proto $scheme;
     }
-    
-    # 静态数据文件
+
+    # v1 静态数据文件（v2 不使用，保留以兼容 /data/ 直链）
     location /data/ {
       root /api;
       add_header Access-Control-Allow-Origin *;

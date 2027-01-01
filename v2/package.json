@@ -1,0 +1,29 @@
+{
+  "name": "cloudflare-analytics-v2",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@ant-design/icons-vue": "^7.0.1",
+    "@hono/node-server": "^2.1.6",
+    "ant-design-vue": "^4.2.6",
+    "chart.js": "^4.6.1",
+    "hono": "^4.13.17",
+    "js-yaml": "^4.1.0",
+    "vue": "^3.5.0",
+    "vue-router": "^5.4.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.0",
+    "vite": "^7.2.0"
+  }
+}

@@ -1,4 +1,4 @@
-# ---------- 阶段 1：前端 ----------
+# ---------- 阶段 1：v1 前端（React） ----------
 FROM node:20-alpine AS web-build
 WORKDIR /web
 COPY web/package*.json ./
@@ -10,7 +10,7 @@ ARG REACT_APP_VERSION
 ENV REACT_APP_VERSION=$REACT_APP_VERSION
 RUN npm run build
 
-# ---------- 阶段 2：后端 ----------
+# ---------- 阶段 2：v1 后端（Express） ----------
 FROM node:20-alpine AS api-build
 WORKDIR /api
 COPY server/package*.json ./
@@ -18,11 +18,20 @@ COPY server/package*.json ./
 RUN npm ci --only=production
 COPY server/ ./
 
-# ---------- 阶段 3：运行 ----------
-FROM nginx:1.25-alpine
-RUN apk add --no-cache nodejs npm gettext   # gettext 提供 envsubst
+# ---------- 阶段 3：v2 前端 + 后端（Vue 3 + Hono，实时查询 Cloudflare） ----------
+FROM node:22-alpine AS v2-build
+WORKDIR /v2
+COPY v2/package*.json ./
+RUN npm ci
+COPY v2/ ./
+RUN npm run build
+
+# ---------- 阶段 4：运行（同时内置 v1 与 v2，由 VERSION 环境变量切换） ----------
+FROM node:22-alpine
+RUN apk add --no-cache nginx gettext   # gettext 提供 envsubst；nginx 提供静态文件与反代
 COPY --from=web-build /web/build /usr/share/nginx/html
 COPY --from=api-build /api /api
+COPY --from=v2-build /v2 /v2
 COPY nginx.conf.template /etc/nginx/nginx.conf.template
 COPY start.sh /start.sh
 RUN chmod +x /start.sh
