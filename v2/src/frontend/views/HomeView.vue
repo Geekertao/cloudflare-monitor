@@ -39,9 +39,6 @@ const accountGroups = computed(() =>
     return { account: item, overview, zoneGroups };
   }),
 );
-const groups = computed(() =>
-  accountGroups.value.flatMap(({ overview, zoneGroups }) => [overview, ...zoneGroups]),
-);
 const active = ref("");
 const activeGroup = ref("");
 const main = useTemplateRef("main");
@@ -121,7 +118,7 @@ onUnmounted(() => {
   window.removeEventListener("hashchange", onHashChange);
   mobile.removeEventListener("change", closeDrawerOnDesktop);
 });
-watch(groups, async () => {
+watch(accountGroups, async () => {
   await nextTick();
   restoreTarget();
   scheduleScrollUpdate();
@@ -132,7 +129,7 @@ watch(groups, async () => {
   <div class="dashboard-layout">
     <aside class="dashboard-sidebar">
       <DashboardNav
-        :groups="groups"
+        :account-groups="accountGroups"
         :active="active"
         :active-group="activeGroup"
       />
@@ -198,7 +195,7 @@ watch(groups, async () => {
           </button>
         </header>
         <DashboardNav
-          :groups="groups"
+          :account-groups="accountGroups"
           :active="active"
           :active-group="activeGroup"
           @navigate="drawer.close()"

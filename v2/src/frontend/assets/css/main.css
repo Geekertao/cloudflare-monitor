@@ -200,7 +200,7 @@ ul {
 .dashboard-layout {
   display: grid;
   min-height: calc(100dvh - var(--header-height));
-  grid-template-columns: 204px minmax(0, 1fr);
+  grid-template-columns: 224px minmax(0, 1fr);
 }
 .dashboard-sidebar {
   position: sticky;
@@ -268,6 +268,97 @@ ul {
 .dashboard-nav a:hover {
   background: var(--hover);
   color: var(--text);
+}
+.account-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 36px;
+  margin-bottom: 4px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.account-toggle:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+.account-toggle.active-group {
+  background: var(--selected);
+  color: var(--accent-active);
+  font-weight: 600;
+}
+.account-toggle > .anticon:first-child {
+  flex: none;
+  font-size: 16px;
+}
+.account-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.account-toggle .account-chevron {
+  flex: none;
+  font-size: 11px;
+  transition: transform 0.18s ease;
+}
+.account-toggle .account-chevron.open {
+  transform: rotate(180deg);
+}
+.account-items {
+  margin-top: 4px;
+}
+.account-items .group-link {
+  min-height: 32px;
+  margin-bottom: 2px;
+  padding: 5px 9px;
+  font-size: 13px;
+}
+.nav-item-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.nav-item-row .group-link {
+  flex: 1;
+  min-width: 0;
+  margin-bottom: 0;
+}
+.nav-item-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.nav-item-toggle:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+.nav-item-toggle .anticon {
+  font-size: 10px;
+  transition: transform 0.18s ease;
+}
+.nav-item-toggle .anticon.open {
+  transform: rotate(180deg);
+}
+.account-items .group-link .anticon {
+  font-size: 14px;
+}
+.account-items .section-children {
+  margin: 4px 0 8px 14px;
 }
 .dashboard-nav a.active-group,
 .dashboard-nav a[aria-current] {

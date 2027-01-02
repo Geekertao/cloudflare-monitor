@@ -118,3 +118,6 @@ v2/_real_test_data_multi/
 
 # v2 all-account real test data
 v2/_real_test_data_all/
+
+# local preview data
+v2/_real_test_data_new/
