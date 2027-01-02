@@ -32,6 +32,7 @@ RUN apk add --no-cache nginx gettext   # gettext 提供 envsubst；nginx 提供�
 COPY --from=web-build /web/build /usr/share/nginx/html
 COPY --from=api-build /api /api
 COPY --from=v2-build /v2 /v2
+COPY --from=v2-build /v2/dist /usr/share/nginx/html/v2
 COPY nginx.conf.template /etc/nginx/nginx.conf.template
 COPY start.sh /start.sh
 RUN chmod +x /start.sh
